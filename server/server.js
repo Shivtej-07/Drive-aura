@@ -1,0 +1,12 @@
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors'; import dotenv from 'dotenv';
+import morgan from 'morgan';
+import authRoutes from './routes/auth.js';
+import bookingRoutes from './routes/bookings.js';
+dotenv.config();
+const app = express();
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(morgan('dev'));
+app.get('/api/health', (req, res) => res.json({ ok: true, service: 'Drive Aura API' })); app.use('/api/auth', authRoutes); app.use('/api/bookings', bookingRoutes); app.use((err, req, res, next) => { console.error(err); res.status(500).json({ message: 'Server error' }); }); const port = process.env.PORT || 5000; mongoose.connect(process.env.MONGO_URI).then(() => app.listen(port, () => console.log(`Drive Aura API running on ${port}`))).catch(e => { console.error('MongoDB connection failed:', e.message); process.exit(1); });
