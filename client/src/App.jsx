@@ -104,7 +104,7 @@ function Home() {
               </Link>
             </motion.div>
             <Link className="text-link" to="/fleet">
-              Explore 8 cars <ArrowRight size={16} />
+              Explore 9 cars <ArrowRight size={16} />
             </Link>
           </motion.div>
           <motion.div className="hero-proof" variants={heroItem}>
@@ -144,17 +144,17 @@ function Home() {
       <section className="section">
         <motion.div className="section-head" {...revealUp}>
           <div>
-            <span className="eyebrow">THE FLEET · 8 AVAILABLE CARS</span>
+            <span className="eyebrow">THE FLEET · 9 AVAILABLE CARS</span>
             <h2>
               Find your kind of <em>comfort.</em>
             </h2>
           </div>
           <Link className="text-link" to="/fleet">
-            View all 8 cars <ArrowRight size={16} />
+            View all 9 cars <ArrowRight size={16} />
           </Link>
         </motion.div>
         <div className="car-grid">
-          {cars.slice(0, 6).map((c, idx) => (
+          {cars.map((c, idx) => (
             <CarCard key={c.id} car={c} index={idx} />
           ))}
         </div>
@@ -241,9 +241,9 @@ function Home() {
           Let's get you <em>moving.</em>
         </h2>
         <p>
-          Choose from Hyundai Aura CNG, Brezza CNG, Baleno Petrol, Creta Diesel,
-          Fronx CNG, Seltos Petrol, Carens Diesel or Ertiga CNG — starting from
-          ₹100/hr.
+          Choose from White Hyundai Aura CNG, White Brezza CNG, Blue Fronx CNG,
+          Black Seltos Diesel, White Ertiga CNG, White Carens Diesel, White Creta
+          Diesel, Black Mahindra Thar or Baleno Petrol — starting from ₹100/hr.
         </p>
         <motion.div
           style={{ display: 'inline-block' }}
@@ -279,7 +279,7 @@ function Fleet() {
             The right ride for <em>every road.</em>
           </>
         }
-        copy="All 8 cars are available for both Self Drive and With Driver in Nagpur, Maharashtra — with hourly rates starting from ₹100/hr."
+        copy="All 9 cars are available for both Self Drive and With Driver in Nagpur, Maharashtra — with hourly rates starting from ₹100/hr."
       />
 
       <div className="filter-bar">
@@ -346,21 +346,24 @@ function CarDetail() {
         <motion.img
           className="detail-image"
           src={car.image}
-          alt={car.name}
+          alt={`${car.color} ${car.name}`}
           initial={{ scale: 0.97, opacity: 0.8 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5, ease }}
         />
         <div>
-          <span className="eyebrow">DRIVE AURA NAGPUR · {car.tag.toUpperCase()}</span>
+          <span className="eyebrow">
+            DRIVE AURA NAGPUR · {car.color.toUpperCase()} {car.fuel.toUpperCase()}
+          </span>
           <h1>{car.name}</h1>
           <p>
-            Available in Nagpur, Maharashtra for both Self Drive and With Driver
-            bookings. Clean, well-maintained and ready for city or highway trips.
+            Available in {car.color} ({car.fuel}) in Nagpur, Maharashtra for both
+            Self Drive and With Driver bookings. Clean, well-maintained and ready
+            for city or highway trips.
           </p>
           <div className="spec-grid">
             <span>{car.seats} seats</span>
-            <span>{car.transmission}</span>
+            <span>{car.color} · {car.transmission}</span>
             <span>{car.fuel}</span>
             <span>Self Drive &amp; With Driver</span>
           </div>
@@ -447,7 +450,7 @@ function About() {
             <em>Arrive with a smile.</em>
           </>
         }
-        copy="Drive Aura Tours & Travels serves Nagpur, Maharashtra with flexible Self Drive and With Driver car rentals across 8 popular CNG, Petrol and Diesel vehicles."
+        copy="Drive Aura Tours & Travels serves Nagpur, Maharashtra with flexible Self Drive and With Driver car rentals across 9 popular CNG, Petrol and Diesel vehicles."
       />
       <div className="about-grid">
         <motion.div
@@ -469,7 +472,7 @@ function About() {
           </p>
           <div className="stats">
             <div>
-              <b>8 Cars</b>
+              <b>9 Cars</b>
               <span>CNG, Petrol &amp; Diesel</span>
             </div>
             <div>
@@ -735,7 +738,7 @@ function Contact() {
           <Clock3 />
           <span className="eyebrow">RATES</span>
           <h3>Starting from ₹100/hr</h3>
-          <p>Flexible hourly and multi-day options across 8 CNG, Petrol &amp; Diesel cars.</p>
+          <p>Flexible hourly and multi-day options across 9 CNG, Petrol &amp; Diesel cars.</p>
         </motion.div>
       </div>
       <motion.div className="map-placeholder" {...revealUp}>
@@ -759,7 +762,7 @@ function FAQ() {
     ],
     [
       'Which cars are currently available?',
-      'Our fleet includes Hyundai Aura CNG, Brezza CNG, Baleno Petrol, Creta Diesel, Fronx CNG, Seltos Petrol, Carens Diesel, and Ertiga CNG.',
+      'Our fleet includes White Hyundai Aura CNG, White Brezza CNG, Blue Fronx CNG, Black Seltos Diesel, White Ertiga CNG, White Carens Diesel, White Creta Diesel, Black Mahindra Thar, and Baleno Petrol.',
     ],
     [
       'Where do you operate?',

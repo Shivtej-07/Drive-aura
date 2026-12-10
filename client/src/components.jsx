@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { CarFront, Menu, X, ArrowUpRight, Phone, MapPin, Mail } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, ArrowUpRight, Phone, MapPin, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
@@ -20,18 +20,14 @@ export function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Link to="/" className="brand">
-        <motion.span
-          className="brand-icon"
-          whileHover={{ rotate: 8, scale: 1.06 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-        >
-          <CarFront />
-        </motion.span>
-        <span>
-          DRIVE <b>AURA</b>
-          <small>NAGPUR · TOURS & TRAVELS</small>
-        </span>
+      <Link to="/" className="brand" aria-label="Drive Aura Tours & Travels Home">
+        <motion.img
+          src="/logo-brand.png"
+          alt="Drive Aura Tours & Travels"
+          className="brand-logo"
+          whileHover={{ scale: 1.03 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        />
       </Link>
       <button
         className="mobile-toggle"
@@ -66,14 +62,12 @@ export function Footer() {
       transition={{ duration: 0.5 }}
     >
       <div>
-        <Link to="/" className="brand">
-          <span className="brand-icon">
-            <CarFront />
-          </span>
-          <span>
-            DRIVE <b>AURA</b>
-            <small>TOURS & TRAVELS</small>
-          </span>
+        <Link to="/" className="brand" aria-label="Drive Aura Tours & Travels">
+          <img
+            src="/logo-brand.png"
+            alt="Drive Aura Tours & Travels"
+            className="brand-logo footer-logo"
+          />
         </Link>
         <p>
           Self Drive &amp; With Driver car rentals in Nagpur, Maharashtra. Rates starting
@@ -130,13 +124,23 @@ export function CarCard({ car, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.4,
+        delay: Math.min(index * 0.05, 0.25),
+        ease: [0.22, 1, 0.36, 1],
+      }}
       whileHover={{ y: -7 }}
     >
       <Link to={`/car/${car.id}`} className="car-card-link">
         <div className="car-image">
-          <img src={car.image} alt={car.name} loading="lazy" />
-          <span>{car.tag}</span>
+          <img src={car.image} alt={`${car.color} ${car.name}`} loading="lazy" />
+          <span className="car-color-badge">
+            <i
+              className="car-color-dot"
+              style={{ backgroundColor: car.colorHex }}
+            />
+            {car.color}
+          </span>
           <em className="car-fuel-pill">{car.fuel}</em>
         </div>
         <div className="car-info">
