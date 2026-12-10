@@ -84,8 +84,8 @@ function Home() {
           initial="hidden"
           animate="visible"
         >
-          <motion.span className="eyebrow" variants={heroItem}>
-            DRIVE AURA · NAGPUR, MAHARASHTRA
+          <motion.span className="eyebrow hero-location-pill" variants={heroItem}>
+            <MapPin size={13} /> NAGPUR, MAHARASHTRA · SELF DRIVE &amp; WITH DRIVER
           </motion.span>
           <motion.h1 variants={heroItem}>
             Make every
@@ -93,9 +93,9 @@ function Home() {
             <em>mile</em> memorable.
           </motion.h1>
           <motion.p variants={heroItem}>
-            Self Drive &amp; With Driver car rentals across Nagpur and beyond.
-            Well-maintained CNG, Petrol &amp; Diesel cars with rates starting from
-            ₹100/hr.
+            Drive Aura in <strong>Nagpur, Maharashtra</strong> — offering both{' '}
+            <strong>Self Drive &amp; With Driver</strong> cars with{' '}
+            <strong>rates starting from ₹100/hr</strong>.
           </motion.p>
           <motion.div className="hero-actions" variants={heroItem}>
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
@@ -107,16 +107,28 @@ function Home() {
               Explore 9 cars <ArrowRight size={16} />
             </Link>
           </motion.div>
-          <motion.div className="hero-proof" variants={heroItem}>
-            <span>
-              <UserCheck /> Self Drive &amp; With Driver
-            </span>
-            <span>
-              <Clock3 /> Rates from ₹100/hr
-            </span>
-            <span>
-              <MapPin /> Nagpur, Maharashtra
-            </span>
+          <motion.div className="hero-highlights" variants={heroItem}>
+            <div className="highlight-pill">
+              <MapPin size={16} />
+              <div>
+                <small>LOCATION</small>
+                <strong>Nagpur, Maharashtra</strong>
+              </div>
+            </div>
+            <div className="highlight-pill">
+              <UserCheck size={16} />
+              <div>
+                <small>DRIVE OPTIONS</small>
+                <strong>Self Drive &amp; With Driver</strong>
+              </div>
+            </div>
+            <div className="highlight-pill highlight-accent">
+              <Clock3 size={16} />
+              <div>
+                <small>STARTING RATE</small>
+                <strong>Rates starting from ₹100/hr</strong>
+              </div>
+            </div>
           </motion.div>
         </motion.div>
         <motion.div
@@ -125,13 +137,16 @@ function Home() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.65, duration: 0.5 }}
         >
-          SELF DRIVE &amp; CHAUFFEUR DRIVEN <span>NAGPUR · FROM ₹100/HR</span>
+          NAGPUR, MAHARASHTRA · SELF DRIVE &amp; WITH DRIVER{' '}
+          <span>RATES STARTING FROM ₹100/HR</span>
         </motion.div>
       </section>
 
       <motion.section className="booking-strip" {...revealUp}>
         <div>
-          <span className="eyebrow">SELF DRIVE &amp; WITH DRIVER · FROM ₹100/HR</span>
+          <span className="eyebrow">
+            NAGPUR, MAHARASHTRA · SELF DRIVE &amp; WITH DRIVER · RATES STARTING FROM ₹100/HR
+          </span>
           <h2>Ready to drive around Nagpur?</h2>
         </div>
         <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
@@ -228,7 +243,7 @@ function Home() {
               <div>
                 <span>{t.duration}</span>
                 <h3>{t.name}</h3>
-                <b>{t.price}</b>
+                <b>{t.note}</b>
               </div>
             </motion.article>
           ))}
@@ -282,6 +297,18 @@ function Fleet() {
         copy="All 9 cars are available for both Self Drive and With Driver in Nagpur, Maharashtra — with hourly rates starting from ₹100/hr."
       />
 
+      <motion.div className="fleet-highlights" {...revealUp}>
+        <span>
+          <MapPin size={14} /> Nagpur, Maharashtra
+        </span>
+        <span>
+          <UserCheck size={14} /> Self Drive &amp; With Driver
+        </span>
+        <span className="gold-tag">
+          <Clock3 size={14} /> Rates starting from ₹100/hr
+        </span>
+      </motion.div>
+
       <div className="filter-bar">
         <div className="filters">
           {['All', 'Hatchback', 'Sedan', 'SUV', 'MUV'].map((t) => (
@@ -322,9 +349,9 @@ function Fleet() {
       )}
 
       <p className="disclaimer">
-        *Rates start from ₹100/hr depending on car model, Self Drive vs With Driver
-        option, duration and route. Confirm final availability and terms with Drive
-        Aura Nagpur (+91 70202 55545).
+        *Rates starting from ₹100/hr across Nagpur, Maharashtra (Self Drive &amp;
+        With Driver). Confirm vehicle availability and exact quote with Drive Aura
+        Nagpur (+91 70202 55545).
       </p>
     </div>
   );
@@ -367,12 +394,13 @@ function CarDetail() {
             <span>{car.fuel}</span>
             <span>Self Drive &amp; With Driver</span>
           </div>
-          <h2>
-            ₹{car.price.toLocaleString('en-IN')} <small>/ hr*</small>
-          </h2>
+          <div className="detail-highlight-box">
+            <strong>Rates starting from ₹100/hr*</strong>
+            <span>Nagpur, Maharashtra · Self Drive &amp; With Driver</span>
+          </div>
           <p className="muted">
-            Rates starting from ₹100/hr across our fleet. Final quote depends on
-            Self Drive / With Driver selection, hours and route.
+            Contact Drive Aura Nagpur (+91 70202 55545) to confirm availability and
+            your custom quote.
           </p>
           <motion.div
             style={{ display: 'inline-block', marginTop: 10 }}
@@ -416,7 +444,7 @@ function Tours() {
             <div>
               <span>{t.duration}</span>
               <h3>{t.name}</h3>
-              <b>{t.price}</b>
+              <b>{t.note}</b>
               <Link className="text-link" to="/booking">
                 Enquire about trip <ArrowUpRight size={15} />
               </Link>
@@ -603,7 +631,7 @@ function Booking() {
               <option value="">Please suggest a vehicle</option>
               {cars.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} (from ₹{c.price}/hr)
+                  {c.name} ({c.color} · {c.fuel})
                 </option>
               ))}
             </select>

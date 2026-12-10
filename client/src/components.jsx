@@ -150,16 +150,13 @@ export function CarCard({ car, index = 0 }) {
               {car.type} · {car.seats} seats · {car.transmission}
             </p>
           </div>
-          <strong>
-            ₹{car.price.toLocaleString('en-IN')}
-            <small>/hr*</small>
-          </strong>
+          <span className="car-city-badge">Nagpur</span>
         </div>
       </Link>
       <div className="car-bottom">
         <span>Self Drive · With Driver</span>
         <Link to={`/booking?car=${car.id}`}>
-          View &amp; book <ArrowUpRight size={15} />
+          Enquire now <ArrowUpRight size={15} />
         </Link>
       </div>
     </motion.article>
